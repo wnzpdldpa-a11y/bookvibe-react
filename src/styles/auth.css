@@ -1,0 +1,693 @@
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --cream: #f5eee4;
+    --paper: #faf7f2;
+    --brown: #70513a;
+    --brown-dark: #5c402d;
+    --line: #eadfd3;
+    --ink: #211d19;
+    --muted: #77716c;
+    --footer: #49413c;
+    --gold: #947449;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 82px;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* ================= 사이트 헤더 (style.css와 동일) ================= */
+.site-header {
+    height: 76px;
+    padding: 0 max(calc((100% - 1180px)/2), 5.5%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    background: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    border-bottom: 1px solid #eee7df;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.brand-icon {
+    width: 60px;
+    height: 60px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #6b4a37;
+    /* 1번의 갈색에 맞춘 값, 필요하면 조정 */
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.brand-icon img {
+    width: 60%;
+    /* 박스 안에서 아이콘이 차지하는 크기 */
+    height: 60%;
+    object-fit: contain;
+    display: block;
+    filter: brightness(0) invert(1);
+    /* 검정 아이콘 → 흰색 */
+}
+
+.brand-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.brand-name {
+    font-family: 'Gowun Batang', serif;
+    font-size: 26px;
+    line-height: 1.1;
+    color: #211d19;
+}
+
+.brand-name em {
+    font-weight: 400;
+}
+
+.brand-copy small {
+    font-size: 7px;
+    letter-spacing: .2px;
+    text-align: center;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(20px, 4vw, 58px);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.nav-link,
+.main-nav a {
+    transition: color .2s;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible,
+.main-nav a:hover {
+    color: var(--brown);
+}
+
+.menu-toggle {
+    display: none;
+    border: 0;
+    background: none;
+    font-size: 25px;
+}
+
+/* ================= 인증 페이지 콘텐츠 스타일 ================= */
+.auth-page {
+    min-height: calc(100vh - 76px - 280px);
+    background: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 46px 24px 50px;
+}
+
+.auth-box {
+    width: min(450px, 100%);
+}
+
+.auth-brand {
+    justify-content: center;
+    margin-bottom: 42px;
+}
+
+.auth-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 500;
+    margin: 0 0 42px;
+}
+
+.auth-form {
+    display: grid;
+    gap: 25px;
+}
+
+.field {
+    display: grid;
+    gap: 6px;
+}
+
+.field label {
+    font-size: 16px;
+    color: #777;
+}
+
+.field input,
+.field select,
+.field textarea {
+    height: 51px;
+    border: 1px solid var(--line);
+    border-radius: 21px;
+    background: var(--paper);
+    padding: 0 17px;
+    outline: none;
+    width: 100%;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    border-color: var(--brown);
+    box-shadow: 0 0 0 3px #70513a12;
+}
+
+.auth-submit {
+    border: 0;
+    background: var(--brown);
+    color: #fff;
+    border-radius: 20px;
+    height: 50px;
+    font-size: 21px;
+    margin-top: 20px;
+    width: 100%;
+    transition: background .2s;
+}
+
+.auth-submit:hover {
+    background: var(--brown-dark);
+}
+
+.auth-switch {
+    text-align: center;
+    color: #777;
+    margin: 40px 0 0;
+    font-size: 16px;
+}
+
+.auth-switch a {
+    color: var(--brown);
+    font-weight: 500;
+}
+
+.auth-note {
+    text-align: center;
+    font-size: 12px;
+    color: #9a9188;
+    line-height: 1.7;
+    margin-top: 18px;
+}
+
+.auth-error {
+    min-height: 18px;
+    color: #b44a3b;
+    font-size: 12px;
+    margin: 0;
+}
+
+/* ================= 마이페이지 콘텐츠 스타일 ================= */
+.mypage-main {
+    max-width: 1120px;
+    min-height: 650px;
+    margin: 0 auto;
+    padding: 62px 24px 90px;
+}
+
+.mypage-title {
+    text-align: center;
+    color: var(--brown);
+    font-family: 'Gowun Batang', serif;
+    font-size: 21px;
+    margin: 0 0 56px;
+}
+
+.profile-card,
+.quote-panel {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 21px;
+    box-shadow: 0 3px 3px #0003;
+}
+
+.profile-card {
+    padding: 28px 35px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 34px;
+    min-height: 137px;
+}
+
+.avatar {
+    font-size: 56px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.profile-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.profile-info h2 {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--brown);
+    margin: 0 0 8px;
+}
+
+.profile-info p {
+    margin: 0;
+    color: #777;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.profile-info .interest {
+    display: inline-block;
+    margin-left: 10px;
+}
+
+.profile-stats {
+    display: flex;
+    gap: 34px;
+    text-align: center;
+}
+
+.stat strong {
+    display: block;
+    color: var(--brown);
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 7px;
+}
+
+.stat span {
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.quote-panel {
+    padding: 28px 35px 35px;
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.panel-heading h2 {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--brown);
+    margin: 0;
+}
+
+.text-button {
+    border: 0;
+    background: none;
+    color: #171310;
+    padding: 5px 0;
+}
+
+.text-button:hover {
+    color: var(--brown);
+}
+
+.quote-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.quote-item {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 13px 14px 12px;
+    min-height: 78px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.quote-item blockquote {
+    font-size: 13px;
+    line-height: 1.65;
+    margin: 0;
+    text-align: center;
+}
+
+.quote-item cite {
+    font-size: 13px;
+    font-style: normal;
+    color: var(--brown);
+}
+
+.quote-delete {
+    align-self: flex-end;
+    border: 0;
+    background: transparent;
+    color: #9b8d80;
+    font-size: 11px;
+}
+
+.quote-form {
+    display: none;
+    background: #faf7f2;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+    margin: 0 0 20px;
+}
+
+.quote-form.open {
+    display: grid;
+    gap: 12px;
+}
+
+.quote-form input,
+.quote-form textarea {
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: #fff;
+    padding: 11px;
+    width: 100%;
+}
+
+.quote-form textarea {
+    min-height: 70px;
+    resize: vertical;
+}
+
+.quote-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.button-small {
+    border: 0;
+    border-radius: 7px;
+    padding: 9px 15px;
+}
+
+.button-small.primary {
+    background: var(--brown);
+    color: #fff;
+}
+
+.button-small.secondary {
+    background: #eae1d7;
+    color: #5b4b3d;
+}
+
+/* ================= 사이트 푸터 (style.css와 완벽히 동일한 구조) ================= */
+.site-footer {
+    background: var(--footer);
+    color: #f5eee6;
+    padding: 32px max(calc((100% - 1070px)/2), 7%) 18px;
+}
+
+.footer-inner {
+    display: grid;
+    grid-template-columns: 220px 1fr auto;
+    gap: 30px;
+    align-items: start;
+}
+
+
+
+.footer-brand.brand-icon {
+    width: 60px;
+    height: 60px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #6b4a37;
+    /* 1번의 갈색에 맞춘 값, 필요하면 조정 */
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.footer-brand.brand-icon img {
+    width: 60%;
+    /* 박스 안에서 아이콘이 차지하는 크기 */
+    height: 60%;
+    object-fit: contain;
+    display: block;
+    filter: brightness(0) invert(1);
+    /* 검정 아이콘 → 흰색 */
+}
+
+.footer-brand .brand-name {
+    color: #fff;
+    font-size: 25px;
+    font-family: 'Gowun Batang', serif;
+}
+
+.footer-brand .brand-copy small {
+    color: #e1d4c5;
+    font-size: 7px;
+    letter-spacing: .2px;
+    text-align: center;
+}
+
+.footer-copy p {
+    font-size: 10px;
+    line-height: 1.8;
+    color: #e1d7ce;
+    margin: 52px 0 22px;
+}
+
+.footer-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 25px;
+    font-size: 9px;
+    color: #cfc4b9;
+}
+
+.social-links {
+    display: flex;
+    gap: 12px;
+}
+
+.social-links a {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #f7f4ef;
+    color: #55483d;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.copyright {
+    text-align: center;
+    font-size: 9px;
+    color: #b9aaa0;
+    margin: 25px 0 0;
+}
+
+.page-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translate(-50%, 20px);
+    background: #302923;
+    color: white;
+    border-radius: 8px;
+    padding: 12px 18px;
+    opacity: 0;
+    transition: .2s;
+    z-index: 20;
+    pointer-events: none;
+}
+
+.page-toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* ================= 반응형 미디어 쿼리 ================= */
+@media(max-width: 900px) {
+    .site-header {
+        padding: 0 4%;
+        gap: 15px;
+    }
+
+    .main-nav {
+        gap: 18px;
+        font-size: 11px;
+    }
+
+    .footer-inner {
+        grid-template-columns: 180px 1fr auto;
+        gap: 20px;
+    }
+
+    .footer-copy p {
+        margin-top: 30px;
+    }
+
+    .profile-card {
+        flex-wrap: wrap;
+    }
+
+    .profile-stats {
+        margin-left: auto;
+        gap: 20px;
+    }
+}
+
+@media(max-width: 680px) {
+    html {
+        scroll-padding-top: 66px;
+    }
+
+    .site-header {
+        height: 66px;
+        padding: 0 18px;
+    }
+
+    .brand-icon {
+        width: 39px;
+        height: 39px;
+        font-size: 21px;
+    }
+
+    .brand-name {
+        font-size: 22px;
+    }
+
+    .menu-toggle {
+        display: block;
+        color: var(--brown);
+    }
+
+    .main-nav {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        right: 0;
+        padding: 10px 20px 18px;
+        background: #fff;
+        box-shadow: 0 8px 14px #0001;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .main-nav.open {
+        display: flex;
+    }
+
+    .main-nav a,
+    .nav-link {
+        padding: 13px 4px;
+        border-bottom: 1px solid #f2ece5;
+    }
+
+    .mypage-main {
+        padding: 35px 16px 55px;
+        min-height: 0;
+    }
+
+    .mypage-title {
+        margin-bottom: 30px;
+    }
+
+    .profile-card {
+        padding: 22px 18px;
+        gap: 14px;
+        border-radius: 16px;
+        margin-bottom: 22px;
+    }
+
+    .avatar {
+        font-size: 43px;
+    }
+
+    .profile-stats {
+        width: 100%;
+        justify-content: space-around;
+        border-top: 1px solid #f0e8df;
+        padding-top: 16px;
+        margin-top: 8px;
+    }
+
+    .footer-inner {
+        grid-template-columns: 1fr auto;
+        gap: 15px;
+    }
+
+    .footer-copy {
+        grid-column: 1/-1;
+        grid-row: 2;
+    }
+
+    .footer-copy p {
+        margin: 0 0 18px;
+    }
+
+    .footer-meta {
+        grid-template-columns: 1fr;
+        gap: 7px;
+    }
+
+    .social-links {
+        align-self: center;
+    }
+
+    .site-footer {
+        padding: 28px 22px 16px;
+    }
+}
